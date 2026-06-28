@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>PUMPBOAT · Magallanes–Butuan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a2a44;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .ocean-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(180deg, 
+                #0a2a44 0%, #0d3b5e 15%, #0f4a6e 30%, 
+                #1a6a8a 50%, #2a8aaa 70%, #3aaac0 85%, #4abada 100%);
+            overflow: hidden;
+        }
+
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: -5px;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg,
+                    transparent,
+                    rgba(100, 210, 255, 0.10) 3%,
+                    rgba(0, 150, 255, 0.06) 5%,
+                    transparent 8%);
+            border-radius: 45% 45% 0 0 / 30% 30% 0 0;
+            animation: waveMove 10s ease-in-out infinite alternate;
+        }
+
+        .wave:nth-child(2) {
+            animation-duration: 14s;
+            animation-delay: -3s;
+            opacity: 0.4;
+            background: repeating-linear-gradient(90deg,
+                    transparent,
+                    rgba(50, 200, 255, 0.08) 4%,
+                    rgba(0, 100, 200, 0.04) 6%,
+                    transparent 10%);
+        }
+
+        .wave:nth-child(3) {
+            animation-duration: 18s;
+            animation-delay: -6s;
+            opacity: 0.2;
+            background: repeating-linear-gradient(90deg,
+                    transparent,
+                    rgba(150, 230, 255, 0.06) 5%,
+                    transparent 10%);
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0) scaleY(0.4); }
+            50% { transform: translateX(-15%) scaleY(0.8); }
+            100% { transform: translateX(-30%) scaleY(0.5); }
+        }
+
+        .app-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 50px 50px 30px 30px;
+            padding: 1.5rem;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            z-index: 10;
+            max-height: 97vh;
+            overflow-y: auto;
+        }
+
+        .app-container::-webkit-scrollbar { width: 5px; }
+        .app-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 10px; }
+        .app-container::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 10px; }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 0.8rem 1.5rem;
+            border-radius: 80px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .brand-left { display: flex; align-items: center; gap: 1rem; }
+        .logo-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+        .logo-wrap i.fa-ship {
+            font-size: 2.8rem;
+            color: #ffd966;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+            background: rgba(255, 215, 0, 0.08);
+            padding: 10px 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            transform: rotate(-2deg);
+            animation: boatBob 3s ease-in-out infinite;
+        }
+        @keyframes boatBob { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-8px); } }
+        .logo-wrap .pumpboat-label {
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.5rem;
+            font-weight: 700;
+            color: #ffd966;
+            background: rgba(10, 42, 68, 0.9);
+            padding: 2px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+        }
+        .brand-text { line-height: 1.2; }
+        .brand-text span { font-size: 1.8rem; font-weight: 700; color: white; text-shadow: 0 4px 16px rgba(0,0,0,0.5); letter-spacing: 0.5px; }
+        .brand-text small { display: block; font-size: 0.8rem; font-weight: 400; color: #b6ddf5; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+
+        .admin-login-btn {
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            color: #ffd966;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+        .admin-login-btn:hover { background: rgba(255, 215, 0, 0.15); transform: scale(1.03); }
+
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .admin-modal.show { display: flex; }
+        .admin-modal-content {
+            background: rgba(10, 42, 68, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 40px;
+            max-width: 360px;
+            width: 90%;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+        }
+        .admin-modal-content h3 { color: #ffd966; font-size: 1.2rem; margin-bottom: 1.2rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .admin-modal-content .input-group {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 60px;
+            padding: 0.1rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 0.8rem;
+            transition: 0.2s;
+        }
+        .admin-modal-content .input-group:focus-within { border-color: #ffd966; background: rgba(255, 215, 0, 0.04); }
+        .admin-modal-content .input-group i { color: #90b8da; font-size: 1rem; width: 24px; }
+        .admin-modal-content input {
+            background: transparent;
+            border: none;
+            padding: 0.8rem 0.2rem;
+            width: 100%;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .admin-modal-content input::placeholder { color: rgba(255, 255, 255, 0.3); }
+        .admin-modal-content .btn-primary {
+            background: #ffd966;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0a2a44;
+            cursor: pointer;
+            transition: 0.15s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 0.3rem;
+        }
+        .admin-modal-content .btn-primary:hover { background: #ffe082; transform: scale(1.02); }
+        .admin-modal-content .close-modal { color: rgba(255,255,255,0.3); float: right; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
+        .admin-modal-content .close-modal:hover { color: white; }
+        .admin-modal-content .hint { margin-top: 0.8rem; text-align: center; color: rgba(255,255,255,0.3); font-size: 0.7rem; }
+
+        .schedule-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border-radius: 35px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        .schedule-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            justify-content: space-between;
+        }
+
+        .schedule-header .left { display: flex; align-items: center; gap: 14px; }
+        .schedule-header i { font-size: 2rem; color: #7fc8f0; background: rgba(127, 200, 240, 0.08); padding: 10px 12px; border-radius: 50px; border: 1px solid rgba(127, 200, 240, 0.15); }
+        .schedule-header h2 { font-size: 1.5rem; font-weight: 600; color: white; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+        .schedule-header h2 small { display: block; font-size: 0.8rem; font-weight: 400; color: #b6ddf5; }
+
+        .clock-date {
+            text-align: right;
+            color: white;
+            background: rgba(0,0,0,0.15);
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255,255,255,0.05);
+            min-width: 140px;
+        }
+        .clock-date .time { font-size: 1.1rem; font-weight: 700; color: #ffd966; }
+        .clock-date .date { font-size: 0.7rem; color: #b6ddf5; }
+        .clock-date .day { font-size: 0.75rem; color: #ffd966; font-weight: 600; }
+
+        .trip-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 60px;
+            padding: 0.8rem 1.4rem;
+            margin: 0.8rem 0;
+            border-left: 5px solid #ffd966;
+            transition: 0.15s;
+            backdrop-filter: blur(4px);
+            gap: 8px;
+        }
+        .trip-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 150px; }
+        .trip-route { font-weight: 700; color: white; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .trip-route i { color: #ffd966; font-size: 1.2rem; }
+        .trip-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.85rem; color: #b6ddf5; }
+        .trip-meta i { width: 18px; color: #8db8da; font-size: 0.85rem; }
+
+        .trip-status-select {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 60px;
+            padding: 0.2rem 0.8rem;
+            color: white;
+            font-size: 0.8rem;
+            outline: none;
+            cursor: pointer;
+            display: none;
+        }
+        .trip-status-select.visible { display: block; }
+        .trip-status-select option { background: #0a2a44; color: white; }
+        .trip-status-select.status-available { border-color: rgba(0, 255, 150, 0.3); color: #9bffb0; }
+        .trip-status-select.status-cancelled { border-color: rgba(255, 80, 80, 0.3); color: #ff9e9e; }
+
+        .trip-status-display {
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .trip-status-display.available { background: rgba(0, 220, 120, 0.12); color: #9bffb0; border: 1px solid rgba(0, 255, 150, 0.08); }
+        .trip-status-display.cancelled { background: rgba(255, 80, 80, 0.12); color: #ff9e9e; border: 1px solid rgba(255, 80, 80, 0.08); }
+
+        .trip-driver { font-size: 0.8rem; color: #b6ddf5; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+        .trip-driver i { color: #7fc8f0; font-size: 0.8rem; width: 18px; }
+
+        /* ===== ANNOUNCEMENT DISPLAY (Outside - visible to all) ===== */
+        .announcement-display {
+            background: rgba(255, 215, 0, 0.06);
+            border-radius: 25px;
+            padding: 1rem 1.5rem;
+            margin: 0.8rem 0 0.3rem 0;
+            border: 2px solid rgba(255, 215, 0, 0.12);
+            display: none;
+        }
+        .announcement-display.visible { display: block; }
+        .announcement-display .announce-content {
+            color: #e6f2fa;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        .announcement-display .announce-content i { color: #ffd966; font-size: 1.4rem; margin-top: 3px; }
+        .announcement-display .announce-time { color: rgba(255,255,255,0.25); font-size: 0.65rem; margin-top: 6px; }
+
+        /* ===== NOTIFICATION DISPLAY (Outside - separate from announcement) ===== */
+        .notification-display {
+            background: rgba(100, 200, 255, 0.06);
+            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            margin: 0.6rem 0 0.2rem 0;
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            display: none;
+        }
+        .notification-display.visible { display: block; }
+        .notification-display .notif-content {
+            color: #b6ddf5;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .notification-display .notif-content i { color: #7fc8f0; font-size: 1.2rem; margin-top: 2px; }
+        .notification-display .notif-time { color: rgba(255,255,255,0.2); font-size: 0.6rem; margin-top: 4px; }
+
+        /* ===== TRIP EDIT ===== */
+        .trip-edit-controls {
+            display: none;
+            gap: 6px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+        .trip-edit-controls.visible { display: flex; }
+        .trip-edit-controls select, .trip-edit-controls input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 60px;
+            padding: 0.2rem 0.8rem;
+            color: white;
+            font-size: 0.75rem;
+            outline: none;
+        }
+        .trip-edit-controls select option { background: #0a2a44; color: white; }
+        .trip-edit-controls input { width: 120px; }
+        .trip-edit-controls input::placeholder { color: rgba(255,255,255,0.3); }
+        .trip-edit-controls button {
+            background: #ffd966;
+            border: none;
+            border-radius: 60px;
+            padding: 0.2rem 0.8rem;
+            color: #0a2a44;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .trip-edit-controls button:hover { background: #ffe082; }
+
+        .edit-trip-btn {
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            color: #ffd966;
+            padding: 0.1rem 0.5rem;
+            border-radius: 60px;
+            font-size: 0.6rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: none;
+        }
+        .edit-trip-btn:hover { background: rgba(255, 215, 0, 0.15); }
+        .edit-trip-btn.visible { display: inline-flex; align-items: center; gap: 3px; }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-panel {
+            margin-top: 1.2rem;
+            background: rgba(255, 215, 0, 0.04);
+            border-radius: 30px;
+            padding: 1.2rem;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            display: none;
+        }
+        .admin-panel.visible { display: block; }
+        .admin-panel h3 { color: #ffd966; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; }
+
+        .admin-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+        .admin-btn {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+            min-width: 100px;
+        }
+        .admin-btn.bagyo { background: #ff6b6b; color: white; }
+        .admin-btn.holiday { background: #ffa94d; color: white; }
+        .admin-btn.normal { background: #51cf66; color: white; }
+        .admin-btn:hover { transform: scale(1.03); opacity: 0.9; }
+
+        .admin-announcement-section {
+            margin-top: 0.8rem;
+            background: rgba(255, 215, 0, 0.04);
+            border-radius: 20px;
+            padding: 0.8rem;
+            border: 1px solid rgba(255, 215, 0, 0.06);
+        }
+        .admin-announcement-section h4 {
+            color: #ffd966;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .admin-announcement-section h4 i { color: #ffd966; }
+
+        .admin-post {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .admin-post input {
+            flex: 1;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: white;
+            font-size: 0.85rem;
+            outline: none;
+            min-width: 150px;
+        }
+        .admin-post input::placeholder { color: rgba(255, 255, 255, 0.3); }
+        .admin-post .post-btn {
+            padding: 0.6rem 1.5rem;
+            background: #ffd966;
+            color: #0a2a44;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .admin-post .post-btn:hover { background: #ffe082; transform: scale(1.03); }
+        .admin-post-message { color: #ffd966; margin-top: 6px; font-size: 0.85rem; width: 100%; }
+
+        /* ===== ADMIN MESSAGES SECTION (Inside admin only - NOT visible to passengers) ===== */
+        .admin-comment-section {
+            margin-top: 0.8rem;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 20px;
+            padding: 0.8rem;
+            border: 1px solid rgba(100, 200, 255, 0.08);
+        }
+        .admin-comment-section h4 {
+            color: #7fc8f0;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .admin-comment-section h4 i { color: #7fc8f0; }
+        .admin-comment-list { max-height: 150px; overflow-y: auto; margin-bottom: 0.5rem; }
+        .admin-comment-list::-webkit-scrollbar { width: 3px; }
+        .admin-comment-list::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 10px; }
+        .admin-comment-item {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 0.4rem 0.8rem;
+            margin-bottom: 4px;
+            color: #e6f2fa;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .admin-comment-item .comment-meta { color: rgba(255,255,255,0.3); font-size: 0.55rem; margin-top: 2px; }
+        .admin-comment-item .comment-actions button {
+            background: rgba(255, 80, 80, 0.1);
+            border: 1px solid rgba(255, 80, 80, 0.12);
+            color: #ff9e9e;
+            padding: 0.05rem 0.5rem;
+            border-radius: 60px;
+            font-size: 0.55rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .admin-comment-item .comment-actions button:hover { background: rgba(255, 80, 80, 0.2); }
+        .admin-comment-input-area {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .admin-comment-input-area input {
+            flex: 1;
+            padding: 0.4rem 0.8rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: white;
+            font-size: 0.8rem;
+            outline: none;
+            min-width: 120px;
+        }
+        .admin-comment-input-area input::placeholder { color: rgba(255,255,255,0.3); }
+        .admin-comment-input-area button {
+            padding: 0.4rem 1.2rem;
+            background: #ffd966;
+            color: #0a2a44;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .admin-comment-input-area button:hover { background: #ffe082; transform: scale(1.02); }
+
+        /* ===== CALENDAR ===== */
+        .calendar-section {
+            margin-top: 1.2rem;
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 30px;
+            padding: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            color: white;
+        }
+        .calendar-header h3 { font-size: 1rem; font-weight: 600; }
+        .calendar-header i { color: #ffd966; font-size: 1.1rem; }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+        .calendar-grid .day-name { color: rgba(255,255,255,0.35); font-size: 0.65rem; font-weight: 600; padding: 4px 0; text-transform: uppercase; letter-spacing: 0.3px; }
+        .calendar-grid .day {
+            color: rgba(255,255,255,0.6);
+            padding: 5px 2px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+        .calendar-grid .day:hover { background: rgba(255,255,255,0.04); }
+        .calendar-grid .day.today { background: rgba(255, 215, 0, 0.1); color: #ffd966; font-weight: 700; border: 1px solid rgba(255, 215, 0, 0.1); }
+        .calendar-grid .day.event { color: #ffd966; }
+        .calendar-grid .day.event::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: #ffd966; }
+        .calendar-grid .day.event-bagyo { color: #ff6b6b; }
+        .calendar-grid .day.event-bagyo::after { background: #ff6b6b; }
+        .calendar-grid .day.event-holiday { color: #ffa94d; }
+        .calendar-grid .day.event-holiday::after { background: #ffa94d; }
+        .calendar-grid .day.other-month { color: rgba(255,255,255,0.1); }
+        .calendar-nav { display: flex; gap: 10px; align-items: center; }
+        .calendar-nav button { background: rgba(255,255,255,0.04); border: none; color: white; padding: 3px 12px; border-radius: 20px; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
+        .calendar-nav button:hover { background: rgba(255,255,255,0.08); }
+        .calendar-nav .month-label { color: white; font-weight: 600; min-width: 100px; text-align: center; font-size: 0.9rem; }
+
+        .logout-area { display: flex; justify-content: flex-end; margin-top: 0.6rem; }
+        .btn-logout {
+            background: rgba(255, 80, 80, 0.08);
+            border: 1px solid rgba(255, 80, 80, 0.1);
+            color: #ffb3b3;
+            padding: 0.4rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-logout:hover { background: rgba(255, 80, 80, 0.15); border-color: #ff6b6b; color: white; }
+
+        .admin-badge { background: #ffd966; color: #0a2a44; padding: 2px 12px; border-radius: 20px; font-size: 0.6rem; font-weight: 700; margin-left: 8px; }
+        .footer-note { margin-top: 0.8rem; text-align: center; color: rgba(255,255,255,0.12); font-size: 0.7rem; letter-spacing: 0.3px; }
+
+        @media (max-width: 768px) {
+            .app-container { padding: 1rem; border-radius: 35px; max-height: 100vh; }
+            .brand-icon { padding: 0.5rem 1rem; gap: 0.5rem; }
+            .brand-text span { font-size: 1.4rem; }
+            .brand-text small { font-size: 0.65rem; }
+            .logo-wrap i.fa-ship { font-size: 2.2rem; padding: 8px 10px; }
+            .schedule-card { padding: 1rem; }
+            .schedule-header h2 { font-size: 1.2rem; }
+            .schedule-header i { font-size: 1.6rem; padding: 8px 10px; }
+            .clock-date .time { font-size: 0.9rem; }
+            .clock-date .date { font-size: 0.6rem; }
+            .clock-date .day { font-size: 0.65rem; }
+            .clock-date { padding: 0.3rem 0.8rem; min-width: 110px; }
+            .trip-row { padding: 0.6rem 1rem; margin: 0.6rem 0; border-left-width: 4px; }
+            .trip-route { font-size: 1rem; }
+            .trip-meta { font-size: 0.75rem; gap: 6px 14px; }
+            .trip-status-display { font-size: 0.75rem; padding: 0.2rem 1rem; }
+            .trip-driver { font-size: 0.7rem; }
+            .announcement-display { padding: 0.8rem 1.2rem; }
+            .announcement-display .announce-content { font-size: 0.9rem; }
+            .notification-display { padding: 0.6rem 1.2rem; }
+            .notification-display .notif-content { font-size: 0.85rem; }
+            .admin-panel { padding: 1rem; }
+            .admin-btn { font-size: 0.75rem; padding: 0.4rem 0.8rem; min-width: 80px; }
+            .admin-post input { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
+            .admin-post .post-btn { font-size: 0.75rem; padding: 0.4rem 1rem; }
+            .calendar-section { padding: 0.8rem; }
+            .calendar-grid .day { font-size: 0.7rem; padding: 4px 1px; }
+            .calendar-grid .day-name { font-size: 0.55rem; }
+            .calendar-nav .month-label { font-size: 0.75rem; min-width: 80px; }
+            .admin-login-btn { font-size: 0.65rem; padding: 0.3rem 0.8rem; }
+            .edit-trip-btn { font-size: 0.5rem; padding: 0.05rem 0.4rem; }
+            .trip-edit-controls input { width: 80px; font-size: 0.6rem; }
+            .admin-comment-section { padding: 0.5rem; }
+            .admin-comment-item { font-size: 0.7rem; padding: 0.3rem 0.6rem; }
+        }
+
+        @media (max-width: 480px) {
+            .app-container { padding: 0.8rem; border-radius: 30px; }
+            .brand-text span { font-size: 1.1rem; }
+            .brand-text small { font-size: 0.55rem; }
+            .schedule-header { flex-direction: column; align-items: stretch; }
+            .clock-date { text-align: center; }
+            .clock-date .time { font-size: 0.8rem; }
+            .trip-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .trip-status-display { align-self: flex-start; }
+            .announcement-display .announce-content { font-size: 0.8rem; gap: 10px; }
+            .notification-display .notif-content { font-size: 0.75rem; gap: 10px; }
+            .admin-btn { min-width: 60px; font-size: 0.65rem; padding: 0.3rem 0.6rem; }
+            .admin-post input { font-size: 0.65rem; padding: 0.3rem 0.6rem; min-width: 80px; }
+            .admin-post .post-btn { font-size: 0.65rem; padding: 0.3rem 0.8rem; }
+            .calendar-grid .day { font-size: 0.6rem; padding: 3px 1px; }
+            .calendar-grid .day-name { font-size: 0.5rem; }
+            .brand-icon { padding: 0.3rem 0.8rem; }
+            .admin-login-btn { font-size: 0.55rem; padding: 0.2rem 0.6rem; }
+            .admin-comment-input-area input { font-size: 0.65rem; padding: 0.3rem 0.6rem; min-width: 80px; }
+            .admin-comment-input-area button { font-size: 0.65rem; padding: 0.3rem 0.8rem; }
+            .trip-edit-controls select, .trip-edit-controls input { font-size: 0.55rem; padding: 0.15rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ocean-bg">
+        <div class="wave-container">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h3><i class="fas fa-crown"></i> Admin Login</h3>
+            <div class="input-group"><i class="fas fa-key"></i><input type="password" id="adminCode" placeholder="Enter Admin Code" /></div>
+            <button class="btn-primary" id="adminLoginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <div class="hint">Enter admin code to access panel</div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div class="app-container" id="appContainer">
+        <div class="brand-icon">
+            <div class="brand-left">
+                <div class="logo-wrap">
+                    <i class="fas fa-ship"></i>
+                    <span class="pumpboat-label">⚓ PUMPBOAT</span>
+                </div>
+                <div class="brand-text">
+                    <span>PUMPBOAT</span>
+                    <small>Magallanes ↔ Butuan · Official Schedule</small>
+                </div>
+            </div>
+            <button class="admin-login-btn" id="showAdminLogin"><i class="fas fa-crown"></i> Admin</button>
+        </div>
+
+        <div class="schedule-card">
+            <div class="schedule-header">
+                <div class="left">
+                    <i class="fas fa-anchor"></i>
+                    <h2>Trips <small>daily schedule</small></h2>
+                </div>
+                <div class="clock-date">
+                    <div class="time" id="clockTime">00:00:00</div>
+                    <div class="day" id="clockDay">Monday</div>
+                    <div class="date" id="clockDate">June 29, 2026</div>
+                </div>
+            </div>
+
+            <!-- TRIP 1 -->
+            <div class="trip-row" id="trip1">
+                <div class="trip-info">
+                    <div class="trip-route"><i class="fas fa-arrow-right"></i> Magallanes → Butuan</div>
+                    <div class="trip-meta">
+                        <span><i class="far fa-clock"></i> <span id="trip1Time">06:30 AM</span></span>
+                        <span><i class="far fa-calendar-alt"></i> Daily</span>
+                    </div>
+                    <div class="trip-driver"><i class="fas fa-user-tie"></i> Driver: <span id="trip1Driver">Kapitan Juan Dela Cruz</span></div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                    <div class="trip-status-display available" id="status1Display"><i class="fas fa-circle-check"></i> available</div>
+                    <select class="trip-status-select" id="status1Select">
+                        <option value="available">✅ Available</option>
+                        <option value="cancelled">❌ Cancelled</option>
+                    </select>
+                    <button class="edit-trip-btn" id="editTrip1Btn"><i class="fas fa-pen"></i> Edit</button>
+                    <div class="trip-edit-controls" id="trip1Edit">
+                        <select id="trip1Hour">
+                            <option value="01">01</option><option value="02">02</option><option value="03">03</option>
+                            <option value="04">04</option><option value="05">05</option><option value="06">06</option>
+                            <option value="07">07</option><option value="08">08</option><option value="09">09</option>
+                            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                        </select>
+                        <span style="color:white;">:</span>
+                        <select id="trip1Minute">
+                            <option value="00">00</option><option value="05">05</option><option value="10">10</option>
+                            <option value="15">15</option><option value="20">20</option><option value="25">25</option>
+                            <option value="30">30</option><option value="35">35</option><option value="40">40</option>
+                            <option value="45">45</option><option value="50">50</option><option value="55">55</option>
+                        </select>
+                        <select id="trip1AmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
+                        <input type="text" id="trip1DriverInput" placeholder="Driver Name" />
+                        <button id="trip1SaveBtn">Save</button>
+                        <button id="trip1CancelBtn" style="background:#ff6b6b;color:white;">X</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRIP 2 -->
+            <div class="trip-row" id="trip2">
+                <div class="trip-info">
+                    <div class="trip-route"><i class="fas fa-arrow-left"></i> Butuan → Magallanes</div>
+                    <div class="trip-meta">
+                        <span><i class="far fa-clock"></i> <span id="trip2Time">04:00 PM</span></span>
+                        <span><i class="far fa-calendar-alt"></i> Daily</span>
+                    </div>
+                    <div class="trip-driver"><i class="fas fa-user-tie"></i> Driver: <span id="trip2Driver">Kapitan Maria Santos</span></div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                    <div class="trip-status-display available" id="status2Display"><i class="fas fa-circle-check"></i> available</div>
+                    <select class="trip-status-select" id="status2Select">
+                        <option value="available">✅ Available</option>
+                        <option value="cancelled">❌ Cancelled</option>
+                    </select>
+                    <button class="edit-trip-btn" id="editTrip2Btn"><i class="fas fa-pen"></i> Edit</button>
+                    <div class="trip-edit-controls" id="trip2Edit">
+                        <select id="trip2Hour">
+                            <option value="01">01</option><option value="02">02</option><option value="03">03</option>
+                            <option value="04">04</option><option value="05">05</option><option value="06">06</option>
+                            <option value="07">07</option><option value="08">08</option><option value="09">09</option>
+                            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                        </select>
+                        <span style="color:white;">:</span>
+                        <select id="trip2Minute">
+                            <option value="00">00</option><option value="05">05</option><option value="10">10</option>
+                            <option value="15">15</option><option value="20">20</option><option value="25">25</option>
+                            <option value="30">30</option><option value="35">35</option><option value="40">40</option>
+                            <option value="45">45</option><option value="50">50</option><option value="55">55</option>
+                        </select>
+                        <select id="trip2AmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
+                        <input type="text" id="trip2DriverInput" placeholder="Driver Name" />
+                        <button id="trip2SaveBtn">Save</button>
+                        <button id="trip2CancelBtn" style="background:#ff6b6b;color:white;">X</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANNOUNCEMENT DISPLAY (Outside - visible to all) -->
+            <div class="announcement-display" id="announcementDisplay">
+                <div class="announce-content">
+                    <i class="fas fa-bullhorn"></i>
+                    <div>
+                        <span id="announcementText">No announcements yet</span>
+                        <div class="announce-time" id="announcementTime"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATION DISPLAY (Outside - visible to all) -->
+            <div class="notification-display" id="notificationDisplay">
+                <div class="notif-content">
+                    <i class="fas fa-bell"></i>
+                    <div>
+                        <span id="notificationText">No notifications</span>
+                        <div class="notif-time" id="notificationTime"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN PANEL -->
+            <div class="admin-panel" id="adminPanel">
+                <h3><i class="fas fa-crown"></i> Admin Control Panel <span class="admin-badge">ADMIN</span></h3>
+
+                <div class="admin-controls">
+                    <button class="admin-btn bagyo" id="adminBagyo"><i class="fas fa-wind"></i> Set Bagyo</button>
+                    <button class="admin-btn holiday" id="adminHoliday"><i class="fas fa-calendar-day"></i> Set Holiday</button>
+                    <button class="admin-btn normal" id="adminNormal"><i class="fas fa-sun"></i> Normal</button>
+                    <button class="admin-btn" id="unsendAnnouncementBtn" style="background:#ff6b6b;color:white;"><i class="fas fa-trash"></i> Unsend Announcement</button>
+                </div>
+
+                <!-- ANNOUNCEMENT SECTION (Admin) -->
+                <div class="admin-announcement-section">
+                    <h4><i class="fas fa-bullhorn"></i> Post Announcement (visible to passengers)</h4>
+                    <div class="admin-post">
+                        <input type="text" id="adminPostInput" placeholder="Write announcement..." />
+                        <button class="post-btn" id="adminPostBtn"><i class="fas fa-pen"></i> Post</button>
+                    </div>
+                    <div class="admin-post-message" id="adminPostMessage"></div>
+                </div>
+
+                <!-- ADMIN MESSAGES SECTION (Inside admin only - NOT visible to passengers) -->
+                <div class="admin-comment-section" id="adminCommentSection">
+                    <h4><i class="fas fa-comments"></i> Admin Messages (Admin only - NOT visible to passengers)</h4>
+                    <div class="admin-comment-input-area">
+                        <input type="text" id="adminCommentInput" placeholder="Write a message (e.g., kukusog ang ulan)..." />
+                        <button id="adminCommentBtn"><i class="fas fa-paper-plane"></i> Send</button>
+                    </div>
+                    <div style="margin-top:0.3rem;color:rgba(255,255,255,0.2);font-size:0.6rem;">
+                        <i class="fas fa-info-circle"></i> These messages are ONLY visible to admin. Passengers CANNOT see them.
+                    </div>
+                    <div class="admin-comment-list" id="adminCommentList" style="margin-top:0.5rem;"></div>
+                </div>
+            </div>
+
+            <!-- CALENDAR -->
+            <div class="calendar-section" id="calendarSection">
+                <div class="calendar-header">
+                    <h3><i class="fas fa-calendar-alt"></i> Calendar 2026</h3>
+                    <div class="calendar-nav">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <span class="month-label" id="monthLabel">January 2026</span>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+
+            <!-- LOGOUT -->
+            <div class="logout-area" id="logoutArea" style="display:none;">
+                <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="footer-note"><i class="fas fa-water"></i> chill ocean waves · always check trip status</div>
+    </div>
+
+    <script>
+        (function() {
+            // ========== DATABASE ==========
+            const DB_KEY = 'pumpboat_users';
+            const SESSION_KEY = 'pumpboat_session';
+            const EVENTS_KEY = 'pumpboat_events';
+            const TRIP1_KEY = 'pumpboat_trip1';
+            const TRIP2_KEY = 'pumpboat_trip2';
+            const ANNOUNCEMENT_KEY = 'pumpboat_announcement';
+            const NOTIFICATION_KEY = 'pumpboat_notification';
+            const ADMIN_COMMENTS_KEY = 'pumpboat_admin_comments';
+
+            const ADMIN_CODE = 'PUMPBOAT2026';
+
+            // ========== TRIP DATA ==========
+            function getTrip1() {
+                const data = localStorage.getItem(TRIP1_KEY);
+                if (data) return JSON.parse(data);
+                return { time: '06:30 AM', driver: 'Kapitan Juan Dela Cruz', status: 'available' };
+            }
+            function getTrip2() {
+                const data = localStorage.getItem(TRIP2_KEY);
+                if (data) return JSON.parse(data);
+                return { time: '04:00 PM', driver: 'Kapitan Maria Santos', status: 'available' };
+            }
+            function saveTrip1(time, driver, status) {
+                localStorage.setItem(TRIP1_KEY, JSON.stringify({ time, driver, status }));
+            }
+            function saveTrip2(time, driver, status) {
+                localStorage.setItem(TRIP2_KEY, JSON.stringify({ time, driver, status }));
+            }
+
+            // ========== ANNOUNCEMENT ==========
+            function getAnnouncement() {
+                const data = localStorage.getItem(ANNOUNCEMENT_KEY);
+                if (data) return JSON.parse(data);
+                return { text: 'No announcements yet', time: '' };
+            }
+            function saveAnnouncement(text) {
+                const now = new Date();
+                const timeStr = now.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                localStorage.setItem(ANNOUNCEMENT_KEY, JSON.stringify({ text, time: timeStr }));
+                updateAnnouncementDisplay();
+            }
+            function deleteAnnouncement() {
+                localStorage.removeItem(ANNOUNCEMENT_KEY);
+                updateAnnouncementDisplay();
+            }
+
+            // ========== NOTIFICATION ==========
+            function getNotification() {
+                const data = localStorage.getItem(NOTIFICATION_KEY);
+                if (data) return JSON.parse(data);
+                return { text: 'No notifications', time: '' };
+            }
+            function saveNotification(text) {
+                const now = new Date();
+                const timeStr = now.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                localStorage.setItem(NOTIFICATION_KEY, JSON.stringify({ text, time: timeStr }));
+                updateNotificationDisplay();
+            }
+
+            // ========== ADMIN COMMENTS ==========
+            function getAdminComments() {
+                const data = localStorage.getItem(ADMIN_COMMENTS_KEY);
+                if (data) return JSON.parse(data);
+                return [];
+            }
+            function saveAdminComments(comments) {
+                localStorage.setItem(ADMIN_COMMENTS_KEY, JSON.stringify(comments));
+            }
+            function addAdminComment(text) {
+                const comments = getAdminComments();
+                const now = new Date();
+                const timeStr = now.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                comments.push({ text, time: timeStr, id: Date.now() });
+                saveAdminComments(comments);
+                renderAdminComments();
+                saveNotification('📩 Admin message: ' + text);
+            }
+            function deleteAdminComment(id) {
+                let comments = getAdminComments();
+                comments = comments.filter(c => c.id !== id);
+                saveAdminComments(comments);
+                renderAdminComments();
+            }
+            window.deleteAdminComment = deleteAdminComment;
+
+            function renderAdminComments() {
+                const list = document.getElementById('adminCommentList');
+                const comments = getAdminComments();
+                if (comments.length === 0) {
+                    list.innerHTML = '<div style="color:rgba(255,255,255,0.2);font-size:0.7rem;padding:0.3rem;">No messages yet</div>';
+                    return;
+                }
+                list.innerHTML = comments.map(c =>
+                    `<div class="admin-comment-item">
+                        <div>
+                            <div>${c.text}</div>
+                            <div class="comment-meta">📅 ${c.time}</div>
+                        </div>
+                        <div class="comment-actions">
+                            <button onclick="deleteAdminComment(${c.id})"><i class="fas fa-trash"></i> Unsend</button>
+                        </div>
+                    </div>`
+                ).join('');
+            }
+
+            // ========== DISPLAY FUNCTIONS ==========
+            function updateAnnouncementDisplay() {
+                const ann = getAnnouncement();
+                const display = document.getElementById('announcementDisplay');
+                const text = document.getElementById('announcementText');
+                const time = document.getElementById('announcementTime');
+                if (ann.text && ann.text !== 'No announcements yet') {
+                    display.classList.add('visible');
+                    text.textContent = ann.text;
+                    time.textContent = '📅 ' + ann.time;
+                } else {
+                    display.classList.remove('visible');
+                }
+            }
+
+            function updateNotificationDisplay() {
+                const notif = getNotification();
+                const display = document.getElementById('notificationDisplay');
+                const text = document.getElementById('notificationText');
+                const time = document.getElementById('notificationTime');
+                if (notif.text && notif.text !== 'No notifications') {
+                    display.classList.add('visible');
+                    text.textContent = notif.text;
+                    time.textContent = '📅 ' + notif.time;
+                } else {
+                    display.classList.remove('visible');
+                }
+            }
+
+            // ========== SEED ==========
+            function seedUsers() {
+                if (!localStorage.getItem(DB_KEY)) {
+                    localStorage.setItem(DB_KEY, JSON.stringify([{
+                        firstName: 'Admin', lastName: 'User', email: 'admin@bangka.com',
+                        password: 'admin123', isAdmin: true
+                    }]));
+                }
+            }
+            seedUsers();
+
+            function getUsers() { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); }
+            function getSession() { return localStorage.getItem(SESSION_KEY); }
+            function setSession(u) { localStorage.setItem(SESSION_KEY, u); }
+            function clearSession() { localStorage.removeItem(SESSION_KEY); }
+
+            // ========== EVENTS ==========
+            function getEvents() { return JSON.parse(localStorage.getItem(EVENTS_KEY) || '[]'); }
+            function saveEvents(e) { localStorage.setItem(EVENTS_KEY, JSON.stringify(e)); }
+            function addEvent(date, type, msg) {
+                const events = getEvents().filter(e => e.date !== date);
+                events.push({ date, type, message: msg, timestamp: new Date().toISOString() });
+                saveEvents(events);
+            }
+            function removeEvent(date) { saveEvents(getEvents().filter(e => e.date !== date)); }
+            function getEventForDate(date) { return getEvents().find(e => e.date === date); }
+
+            // ========== UI REFS ==========
+            const status1Display = document.getElementById('status1Display');
+            const status2Display = document.getElementById('status2Display');
+            const status1Select = document.getElementById('status1Select');
+            const status2Select = document.getElementById('status2Select');
+            const adminPanel = document.getElementById('adminPanel');
+            const logoutArea = document.getElementById('logoutArea');
+            const adminPostMessage = document.getElementById('adminPostMessage');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const calendarSection = document.getElementById('calendarSection');
+            const adminCommentInput = document.getElementById('adminCommentInput');
+            const adminCommentBtn = document.getElementById('adminCommentBtn');
+
+            const trip1Time = document.getElementById('trip1Time');
+            const trip1Driver = document.getElementById('trip1Driver');
+            const trip2Time = document.getElementById('trip2Time');
+            const trip2Driver = document.getElementById('trip2Driver');
+
+            const editTrip1Btn = document.getElementById('editTrip1Btn');
+            const editTrip2Btn = document.getElementById('editTrip2Btn');
+            const trip1Edit = document.getElementById('trip1Edit');
+            const trip2Edit = document.getElementById('trip2Edit');
+            const trip1DriverInput = document.getElementById('trip1DriverInput');
+            const trip2DriverInput = document.getElementById('trip2DriverInput');
+            const trip1SaveBtn = document.getElementById('trip1SaveBtn');
+            const trip2SaveBtn = document.getElementById('trip2SaveBtn');
+            const trip1CancelBtn = document.getElementById('trip1CancelBtn');
+            const trip2CancelBtn = document.getElementById('trip2CancelBtn');
+
+            const trip1Hour = document.getElementById('trip1Hour');
+            const trip1Minute = document.getElementById('trip1Minute');
+            const trip1AmPm = document.getElementById('trip1AmPm');
+            const trip2Hour = document.getElementById('trip2Hour');
+            const trip2Minute = document.getElementById('trip2Minute');
+            const trip2AmPm = document.getElementById('trip2AmPm');
+
+            const clockTime = document.getElementById('clockTime');
+            const clockDay = document.getElementById('clockDay');
+            const clockDate = document.getElementById('clockDate');
+
+            const calendarGrid = document.getElementById('calendarGrid');
+            const monthLabel = document.getElementById('monthLabel');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+
+            let currentMonth = new Date().getMonth();
+            let currentYear = new Date().getFullYear();
+
+            // ========== UPDATE TRIP DISPLAY ==========
+            function updateTripDisplay() {
+                const t1 = getTrip1();
+                const t2 = getTrip2();
+                trip1Time.textContent = t1.time;
+                trip1Driver.textContent = t1.driver;
+                trip2Time.textContent = t2.time;
+                trip2Driver.textContent = t2.driver;
+
+                updateStatusDisplay(t1.status, status1Display);
+                updateStatusDisplay(t2.status, status2Display);
+
+                status1Select.value = t1.status || 'available';
+                status2Select.value = t2.status || 'available';
+                updateStatusColors();
+
+                const t1Parts = t1.time.split(' ');
+                const t1TimeParts = t1Parts[0].split(':');
+                trip1Hour.value = t1TimeParts[0];
+                trip1Minute.value = t1TimeParts[1];
+                trip1AmPm.value = t1Parts[1] || 'AM';
+
+                const t2Parts = t2.time.split(' ');
+                const t2TimeParts = t2Parts[0].split(':');
+                trip2Hour.value = t2TimeParts[0];
+                trip2Minute.value = t2TimeParts[1];
+                trip2AmPm.value = t2Parts[1] || 'PM';
+            }
+
+            function updateStatusDisplay(status, displayEl) {
+                if (status === 'cancelled') {
+                    displayEl.className = 'trip-status-display cancelled';
+                    displayEl.innerHTML = '<i class="fas fa-circle-xmark"></i> cancelled';
+                } else {
+                    displayEl.className = 'trip-status-display available';
+                    displayEl.innerHTML = '<i class="fas fa-circle-check"></i> available';
+                }
+            }
+
+            function updateStatusColors() {
+                [status1Select, status2Select].forEach(sel => {
+                    sel.className = 'trip-status-select';
+                    if (sel.value === 'available') {
+                        sel.classList.add('status-available');
+                    } else {
+                        sel.classList.add('status-cancelled');
+                    }
+                });
+            }
+
+            // ========== CLOCK ==========
+            function updateClock() {
+                const now = new Date();
+                let hours = now.getHours();
+                const mins = String(now.getMinutes()).padStart(2, '0');
+                const secs = String(now.getSeconds()).padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12 || 12;
+                clockTime.textContent = hours + ':' + mins + ':' + secs + ' ' + ampm;
+
+                const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                clockDay.textContent = days[now.getDay()];
+                const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+                clockDate.textContent = months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+
+                const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+                const savedDate = localStorage.getItem('last_checked_date');
+                if (savedDate !== todayStr) {
+                    localStorage.setItem('last_checked_date', todayStr);
+                    updateTripStatus();
+                    renderCalendar(currentMonth, currentYear);
+                }
+            }
+
+            // ========== TRIP STATUS ==========
+            function setTripStatus(status, customMsg) {
+                let msg = '';
+
+                if (status === 'bagyo') {
+                    msg = customMsg || '⚠️ Trip Magallanes→Butuan suspended due to bagyo.';
+                } else if (status === 'holiday') {
+                    msg = customMsg || '📅 Trip Butuan→Magallanes cancelled (holiday).';
+                } else {
+                    msg = customMsg || '⛴️ All trips available — smooth sailing!';
+                }
+
+                localStorage.setItem('trip_override', status);
+                saveAnnouncement(msg);
+
+                const today = new Date();
+                const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+                if (status === 'bagyo') addEvent(dateStr, 'bagyo', '🚢 Bagyo - ' + msg);
+                else if (status === 'holiday') addEvent(dateStr, 'holiday', '📅 Holiday - ' + msg);
+                else removeEvent(dateStr);
+
+                renderCalendar(currentMonth, currentYear);
+            }
+
+            function updateTripStatus() {
+                const saved = localStorage.getItem('trip_override');
+                if (saved && saved !== 'normal') {
+                    const today = new Date();
+                    const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+                    const event = getEventForDate(dateStr);
+                    if (event) {
+                        saveAnnouncement(event.message);
+                    }
+                    return;
+                }
+
+                const today = new Date();
+                const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+                const event = getEventForDate(dateStr);
+                if (event) {
+                    saveAnnouncement(event.message);
+                    return;
+                }
+
+                const day = today.getDate();
+                const mod = day % 3;
+                let msg = '';
+                if (mod === 1) msg = '⚠️ Trip Magallanes→Butuan suspended due to bagyo.';
+                else if (mod === 2) msg = '📅 Trip Butuan→Magallanes cancelled (holiday).';
+                else msg = '⛴️ All trips available — smooth sailing!';
+                saveAnnouncement(msg);
+            }
+
+            // ========== CALENDAR ==========
+            function renderCalendar(month, year) {
+                const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+                monthLabel.textContent = monthNames[month] + ' ' + year;
+
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const daysInPrev = new Date(year, month, 0).getDate();
+
+                const today = new Date();
+                const todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+
+                let html = '';
+                ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(n => html += `<div class="day-name">${n}</div>`);
+
+                const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+                for (let i = startOffset - 1; i >= 0; i--) html += `<div class="day other-month">${daysInPrev - i}</div>`;
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dateStr = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+                    const isToday = dateStr === todayStr;
+                    const event = getEventForDate(dateStr);
+                    let cls = 'day';
+                    if (isToday) cls += ' today';
+                    if (event) {
+                        cls += ' event';
+                        if (event.type === 'bagyo') cls += ' event-bagyo';
+                        else if (event.type === 'holiday') cls += ' event-holiday';
+                    }
+                    const title = event ? `title="${event.message}"` : '';
+                    html += `<div class="${cls}" ${title}>${d}</div>`;
+                }
+
+                const total = startOffset + daysInMonth;
+                const remaining = (7 - (total % 7)) % 7;
+                for (let d = 1; d <= remaining; d++) html += `<div class="day other-month">${d}</div>`;
+
+                calendarGrid.innerHTML = html;
+            }
+
+            function changeMonth(delta) {
+                currentMonth += delta;
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; } else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                renderCalendar(currentMonth, currentYear);
+            }
+
+            // ========== ADMIN ==========
+            function checkAdminSession() {
+                if (getSession()) {
+                    adminPanel.classList.add('visible');
+                    logoutArea.style.display = 'flex';
+                    editTrip1Btn.classList.add('visible');
+                    editTrip2Btn.classList.add('visible');
+                    status1Select.classList.add('visible');
+                    status2Select.classList.add('visible');
+                    calendarSection.style.display = 'none';
+                    renderAdminComments();
+                    return true;
+                } else {
+                    adminPanel.classList.remove('visible');
+                    logoutArea.style.display = 'none';
+                    editTrip1Btn.classList.remove('visible');
+                    editTrip2Btn.classList.remove('visible');
+                    status1Select.classList.remove('visible');
+                    status2Select.classList.remove('visible');
+                    calendarSection.style.display = 'block';
+                    return false;
+                }
+            }
+
+            function doAdminLogin(code) {
+                if (code === ADMIN_CODE) {
+                    setSession('Admin');
+                    checkAdminSession();
+                    document.getElementById('adminModal').classList.remove('show');
+                    document.getElementById('adminCode').value = '';
+                    updateTripStatus();
+                    renderCalendar(currentMonth, currentYear);
+                    return true;
+                } else {
+                    alert('Invalid admin code.');
+                    return false;
+                }
+            }
+
+            function doLogout() {
+                clearSession();
+                checkAdminSession();
+                updateTripStatus();
+                renderCalendar(currentMonth, currentYear);
+            }
+
+            // ========== HANDLE ANNOUNCEMENT POST ==========
+            function handleAnnouncementPost() {
+                const msg = document.getElementById('adminPostInput').value.trim();
+                if (!msg) { alert('Please enter an announcement.'); return; }
+
+                saveAnnouncement(msg);
+
+                let status = 'normal';
+                if (msg.toLowerCase().includes('bagyo') || msg.toLowerCase().includes('storm')) {
+                    status = 'bagyo';
+                } else if (msg.toLowerCase().includes('holiday') || msg.toLowerCase().includes('hol')) {
+                    status = 'holiday';
+                }
+                localStorage.setItem('trip_override', status);
+
+                const today = new Date();
+                const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+                if (status === 'bagyo') addEvent(dateStr, 'bagyo', '🚢 Bagyo - ' + msg);
+                else if (status === 'holiday') addEvent(dateStr, 'holiday', '📅 Holiday - ' + msg);
+                else removeEvent(dateStr);
+                renderCalendar(currentMonth, currentYear);
+
+                adminPostMessage.textContent = '✅ Announcement posted!';
+                adminPostMessage.style.color = '#ffd966';
+                document.getElementById('adminPostInput').value = '';
+                setTimeout(() => adminPostMessage.textContent = '', 4000);
+            }
+
+            // ========== UNSEND ANNOUNCEMENT - AUTOMATIC (NO CONFIRM) ==========
+            function unsendAnnouncement() {
+                deleteAnnouncement();
+                localStorage.removeItem('trip_override');
+                const today = new Date();
+                const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+                removeEvent(dateStr);
+                adminPostMessage.textContent = '✅ Announcement removed!';
+                adminPostMessage.style.color = '#51cf66';
+                setTimeout(() => adminPostMessage.textContent = '', 3000);
+                updateTripStatus();
+            }
+
+            // ========== HANDLE ADMIN COMMENT ==========
+            function handleAdminComment() {
+                const text = adminCommentInput.value.trim();
+                if (!text) { alert('Please enter a message.'); return; }
+                addAdminComment(text);
+                adminCommentInput.value = '';
+            }
+
+            // ========== STATUS SELECT CHANGE ==========
+            status1Select.addEventListener('change', function() {
+                const t1 = getTrip1();
+                t1.status = this.value;
+                saveTrip1(t1.time, t1.driver, t1.status);
+                updateStatusDisplay(t1.status, status1Display);
+                updateStatusColors();
+                if (this.value === 'cancelled') {
+                    saveAnnouncement('❌ Trip Magallanes→Butuan is currently CANCELLED');
+                } else {
+                    updateTripStatus();
+                }
+            });
+
+            status2Select.addEventListener('change', function() {
+                const t2 = getTrip2();
+                t2.status = this.value;
+                saveTrip2(t2.time, t2.driver, t2.status);
+                updateStatusDisplay(t2.status, status2Display);
+                updateStatusColors();
+                if (this.value === 'cancelled') {
+                    saveAnnouncement('❌ Trip Butuan→Magallanes is currently CANCELLED');
+                } else {
+                    updateTripStatus();
+                }
+            });
+
+            // ========== EVENT LISTENERS ==========
+            document.getElementById('showAdminLogin').addEventListener('click', () => {
+                document.getElementById('adminModal').classList.add('show');
+            });
+            document.getElementById('closeModal').addEventListener('click', () => {
+                document.getElementById('adminModal').classList.remove('show');
+            });
+            document.getElementById('adminModal').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) document.getElementById('adminModal').classList.remove('show');
+            });
+            document.getElementById('adminLoginBtn').addEventListener('click', () => {
+                doAdminLogin(document.getElementById('adminCode').value.trim());
+            });
+            document.getElementById('adminCode').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') document.getElementById('adminLoginBtn').click();
+            });
+
+            // Trip 1 Edit
+            editTrip1Btn.addEventListener('click', () => {
+                const t1 = getTrip1();
+                const parts = t1.time.split(' ');
+                const timeParts = parts[0].split(':');
+                trip1Hour.value = timeParts[0];
+                trip1Minute.value = timeParts[1];
+                trip1AmPm.value = parts[1] || 'AM';
+                trip1DriverInput.value = t1.driver;
+                trip1Edit.classList.add('visible');
+                editTrip1Btn.style.display = 'none';
+            });
+            trip1SaveBtn.addEventListener('click', () => {
+                const hour = trip1Hour.value;
+                const minute = trip1Minute.value;
+                const ampm = trip1AmPm.value;
+                const driver = trip1DriverInput.value.trim();
+                if (driver) {
+                    const time = hour + ':' + minute + ' ' + ampm;
+                    const status = status1Select.value;
+                    saveTrip1(time, driver, status);
+                    updateTripDisplay();
+                    trip1Edit.classList.remove('visible');
+                    editTrip1Btn.style.display = 'inline-flex';
+                    saveAnnouncement('✅ Trip 1 updated: ' + time + ' - ' + driver);
+                    setTimeout(() => { updateTripStatus(); }, 2000);
+                } else {
+                    alert('Please enter driver name.');
+                }
+            });
+            trip1CancelBtn.addEventListener('click', () => {
+                trip1Edit.classList.remove('visible');
+                editTrip1Btn.style.display = 'inline-flex';
+            });
+
+            // Trip 2 Edit
+            editTrip2Btn.addEventListener('click', () => {
+                const t2 = getTrip2();
+                const parts = t2.time.split(' ');
+                const timeParts = parts[0].split(':');
+                trip2Hour.value = timeParts[0];
+                trip2Minute.value = timeParts[1];
+                trip2AmPm.value = parts[1] || 'PM';
+                trip2DriverInput.value = t2.driver;
+                trip2Edit.classList.add('visible');
+                editTrip2Btn.style.display = 'none';
+            });
+            trip2SaveBtn.addEventListener('click', () => {
+                const hour = trip2Hour.value;
+                const minute = trip2Minute.value;
+                const ampm = trip2AmPm.value;
+                const driver = trip2DriverInput.value.trim();
+                if (driver) {
+                    const time = hour + ':' + minute + ' ' + ampm;
+                    const status = status2Select.value;
+                    saveTrip2(time, driver, status);
+                    updateTripDisplay();
+                    trip2Edit.classList.remove('visible');
+                    editTrip2Btn.style.display = 'inline-flex';
+                    saveAnnouncement('✅ Trip 2 updated: ' + time + ' - ' + driver);
+                    setTimeout(() => { updateTripStatus(); }, 2000);
+                } else {
+                    alert('Please enter driver name.');
+                }
+            });
+            trip2CancelBtn.addEventListener('click', () => {
+                trip2Edit.classList.remove('visible');
+                editTrip2Btn.style.display = 'inline-flex';
+            });
+
+            // ===== ADMIN CONTROLS - AUTOMATIC (NO PROMPT) =====
+            document.getElementById('adminBagyo').addEventListener('click', function() {
+                setTripStatus('bagyo', '⚠️ Trip Magallanes→Butuan suspended due to bagyo. Stay safe everyone!');
+                adminPostMessage.textContent = '✅ Bagyo mode activated!';
+                adminPostMessage.style.color = '#ff6b6b';
+                setTimeout(() => adminPostMessage.textContent = '', 3000);
+            });
+
+            document.getElementById('adminHoliday').addEventListener('click', function() {
+                setTripStatus('holiday', '📅 Trip Butuan→Magallanes cancelled (holiday). Enjoy your day!');
+                adminPostMessage.textContent = '✅ Holiday mode activated!';
+                adminPostMessage.style.color = '#ffa94d';
+                setTimeout(() => adminPostMessage.textContent = '', 3000);
+            });
+
+            document.getElementById('adminNormal').addEventListener('click', function() {
+                setTripStatus('normal', '⛴️ All trips available — smooth sailing!');
+                adminPostMessage.textContent = '✅ Normal operations resumed!';
+                adminPostMessage.style.color = '#51cf66';
+                setTimeout(() => adminPostMessage.textContent = '', 3000);
+            });
+
+            // Unsend Announcement - AUTOMATIC (NO CONFIRM)
+            document.getElementById('unsendAnnouncementBtn').addEventListener('click', unsendAnnouncement);
+
+            // Announcement post button
+            document.getElementById('adminPostBtn').addEventListener('click', handleAnnouncementPost);
+            document.getElementById('adminPostInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAnnouncementPost();
+                }
+            });
+
+            // Admin comment button
+            adminCommentBtn.addEventListener('click', handleAdminComment);
+            adminCommentInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAdminComment();
+                }
+            });
+
+            logoutBtn.addEventListener('click', doLogout);
+            prevMonthBtn.addEventListener('click', () => changeMonth(-1));
+            nextMonthBtn.addEventListener('click', () => changeMonth(1));
+
+            // ========== INIT ==========
+            updateTripDisplay();
+            updateAnnouncementDisplay();
+            updateNotificationDisplay();
+            updateClock();
+            updateTripStatus();
+            renderCalendar(currentMonth, currentYear);
+            checkAdminSession();
+
+            setInterval(updateClock, 1000);
+            setInterval(() => {
+                if (getSession()) updateTripStatus();
+            }, 30000);
+
+        })();
+    </script>
+</body>
+</html>
